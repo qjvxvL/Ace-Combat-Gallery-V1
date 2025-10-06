@@ -192,7 +192,7 @@ fun SleekAudioPlayer(
         label = "pulse"
     )
 
-    // Audio visualizer bars
+    // Audio visualizer
     val barHeights = remember { List(20) { mutableStateOf(0.2f) } }
 
     LaunchedEffect(uiState.isPlaying) {
