@@ -29,12 +29,12 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             AceCombatGalleryTheme {
-            // Scaffold provides a basic layout structure
-            Scaffold { padding ->
+                // Scaffold provides a basic layout structure
+                Scaffold { padding ->
 
-                MainNavigation()
+                    MainNavigation()
+                }
             }
-        }
         }
     }
 }

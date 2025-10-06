@@ -1,7 +1,9 @@
 package dev.dwikiy.ace_combat_gallery
 
+import androidx.compose.animation.core.*
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -17,19 +19,18 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -40,6 +41,7 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import dev.dwikiy.ace_combat_gallery.ui.theme.*
 
 @Composable
 fun LoginScreen(navController: NavController) {
@@ -63,7 +65,7 @@ fun LoginScreen(navController: NavController) {
             contentDescription = "Login Image",
             modifier = Modifier
                 .fillMaxSize()
-               ,
+            ,
             contentScale = ContentScale.Crop
         )
 
@@ -78,7 +80,7 @@ fun LoginScreen(navController: NavController) {
                 painter = painterResource(id = R.drawable.ace_combat),
                 contentDescription = "Login Image",
                 contentScale = ContentScale.Crop,
-                        modifier = Modifier
+                modifier = Modifier
                     .fillMaxSize()
                     .blur(5.dp),
             )
@@ -86,7 +88,7 @@ fun LoginScreen(navController: NavController) {
                 modifier = Modifier
                     .fillMaxSize()
                     .background(Color.Black.copy(alpha = 0.1f))
-                    , // Semi-transparent background,
+                , // Semi-transparent background,
             )
             Column(
                 modifier = Modifier
@@ -114,7 +116,7 @@ fun LoginScreen(navController: NavController) {
                         }
                     },
 
-                )
+                    )
                 Spacer(modifier = Modifier.height(20.dp))
                 Row(
                     horizontalArrangement = Arrangement.Center,
@@ -148,10 +150,31 @@ fun LoginFooter(
 ) {
     Spacer(modifier = Modifier.height(20.dp))
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-        Button(onClick = onSignInClick, modifier = Modifier.fillMaxWidth().padding(20.dp, 0.dp)) {
-            Text(text = "Sign In")
+        Button(
+            onClick = onSignInClick,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(20.dp, 0.dp)
+                .height(56.dp)
+                .shadow(
+                    elevation = 12.dp,
+                    shape = RoundedCornerShape(12.dp),
+                    spotColor = NeonBlue,
+                    ambientColor = SkyBlue
+                ),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = NeonBlue,
+                contentColor = Color.White
+            ),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Text(
+                text = "SIGN IN",
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 2.sp
+            )
         }
-
     }
 }
 
@@ -213,11 +236,34 @@ fun LoginFields(
 
 @Composable
 private fun LogicHeader() {
+    val infiniteTransition = rememberInfiniteTransition(label = "glow")
+    val glowAlpha by infiniteTransition.animateFloat(
+        initialValue = 0.5f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1500, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "glow"
+    )
+
     Column (
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        Text(text = "Welcome back", fontSize = 36.sp, fontWeight = FontWeight.ExtraBold, color = Color.White)
-        Text(text = "Login to your account", fontSize = 18.sp, fontWeight = FontWeight.SemiBold, color = Color.White)
+        Text(
+            text = "ACE COMBAT",
+            fontSize = 36.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = NeonBlue.copy(alpha = glowAlpha),
+            letterSpacing = 4.sp
+        )
+        Text(
+            text = "Login to your account",
+            fontSize = 16.sp,
+            fontWeight = FontWeight.Medium,
+            color = GoldAccent,
+            letterSpacing = 1.sp
+        )
     }
 }
 
